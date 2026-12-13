@@ -1839,7 +1839,7 @@ render();
 <div class="trl" id="trlPill">🕒 試用剩 <b id="trlT">30:00</b><a id="trlPB" target="_blank" rel="noopener">購買</a></div>
 <script>
 (function () {
-  var T = window.__TR, d = document.documentElement, BUY = '', tk = null, last = Date.now(), warned = 0;
+  var T = window.__TR, d = document.documentElement, BUY = '../home/#buy', tk = null, last = Date.now(), warned = 0;
   var $ = function (i) { return document.getElementById(i); };
   if (BUY && BUY.indexOf('__') !== 0) { $('trlBuy').href = $('trlPB').href = BUY; $('trlNoBuy').style.display = 'none'; }
   else { $('trlBuy').style.display = 'none'; $('trlPB').style.display = 'none'; }
