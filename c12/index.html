@@ -1784,15 +1784,32 @@ render();
       <b>📱 iPhone／iPad 請先加入主畫面再啟用</b><br>
       ① 點下方 Safari 的「分享」按鈕 <b>⬆️</b><br>
       ② 選「<b>加入主畫面</b>」→「新增」<br>
-      ③ 回到桌面，<b>從新的圖示開啟</b>，再輸入序號<br>
+      ③ 回到桌面，<b>從新的圖示開啟</b>，再開通<br>
       <span style="color:#92400e;font-size:.8rem">一組序號只能綁定一台裝置；在 Safari 啟用後再加入主畫面，主畫面 App 會被視為另一台裝置。</span><br>
       <a href="#" id="iosAnyway" style="font-size:.8rem;color:#64748b">我只想在 Safari 使用，不加入主畫面 →</a>
     </div>
 
+    <!-- 訂單編號開通：蝦皮訂單編號＋Email 驗證碼 -->
+    <div id="orderBox">
+      <input id="ordNo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="蝦皮訂單編號" style="width:100%;box-sizing:border-box;font-size:1.05rem;letter-spacing:1px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;text-transform:uppercase">
+      <input id="ordEmail" type="email" autocomplete="email" spellcheck="false" placeholder="您的 Email（接收驗證碼）" style="width:100%;box-sizing:border-box;font-size:1.05rem;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:12px">
+      <button id="ordSend" type="button" style="width:100%;padding:12px;font-size:1rem;font-weight:700;border:0;border-radius:10px;background:#1d4ed8;color:#fff">寄驗證碼到 Email</button>
+      <div id="ordStep2" style="display:none;margin-top:12px">
+        <div id="ordTo" style="font-size:.85rem;color:#0f766e;margin-bottom:8px;white-space:pre-wrap"></div>
+        <input id="ordCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 位數驗證碼" style="width:100%;box-sizing:border-box;font-size:1.3rem;letter-spacing:6px;text-align:center;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:12px">
+        <button id="ordGo" type="button" style="width:100%;padding:12px;font-size:1rem;font-weight:700;border:0;border-radius:10px;background:#0f766e;color:#fff">開通</button>
+      </div>
+      <div style="margin-top:10px;font-size:.78rem;color:#64748b;line-height:1.55">訂單編號在蝦皮 App「我的 → 我的購買 → 點進訂單」頁面下方，可長按複製。<br>之後換手機，用同一筆訂單和同一個 Email 再開通一次即可。</div>
+      <a href="#" id="toSerial" style="display:inline-block;margin-top:8px;font-size:.8rem;color:#64748b">我有序號（之前購買的買家）→</a>
+    </div>
+
+    <div id="snBox" style="display:none">
     <form id="lockForm">
       <input id="lockSn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GZB-XXXX-XXXX-XXXX" style="width:100%;box-sizing:border-box;font-size:1.05rem;letter-spacing:1px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:12px;text-transform:uppercase">
       <button id="lockBtn" type="submit" style="width:100%;padding:12px;font-size:1rem;font-weight:700;border:0;border-radius:10px;background:#1d4ed8;color:#fff">啟用</button>
     </form>
+      <a href="#" id="toOrder" style="display:inline-block;margin-top:8px;font-size:.8rem;color:#64748b">← 改用蝦皮訂單編號開通</a>
+    </div>
     <div id="lockMsg" style="margin-top:10px;font-size:.85rem;color:#dc2626;min-height:1.2em;white-space:pre-wrap"></div>
 
     <!-- 序號已綁在別台：提供自助換機 -->
@@ -1804,7 +1821,7 @@ render();
       <div style="font-size:.75rem;color:#64748b;margin-top:6px">建議先在舊裝置「設定／備份 → 匯出進度」，換機後到新裝置匯入，學習紀錄才不會遺失。</div>
     </div>
 
-    <div style="margin-top:12px;font-size:.75rem;color:#94a3b8;line-height:1.55">首次啟用需連網。<b>一組序號限一人一台裝置使用</b>；啟用後可離線使用，每次連網開啟時自動驗證（最長可離線 14 天）。<b>授權期限：自首次啟用起 365 天</b>，到期需續購。換手機可自助換機（每組序號共 4 次）。本軟體僅授權購買者本人使用，禁止轉售、分享序號；清除瀏覽器資料會被視為新裝置。</div>
+    <div style="margin-top:12px;font-size:.75rem;color:#94a3b8;line-height:1.55">首次開通需連網。<b>每份授權限一人一台裝置使用</b>；啟用後可離線使用，每次連網開啟時自動驗證（最長可離線 14 天）。<b>授權期限：自首次啟用起 365 天</b>，到期需續購。換手機可自助換機（每組序號共 4 次）。本軟體僅授權購買者本人使用，禁止轉售、分享序號；清除瀏覽器資料會被視為新裝置。</div>
   </div>
 </div>
 <script>
@@ -1870,7 +1887,7 @@ render();
     window.addEventListener('pageshow', again);
     window.addEventListener('online', again);
   }
-  function busy(on, txt) { $('lockBtn').disabled = on; $('lockBtn').textContent = on ? (txt || '驗證中…') : '啟用'; $('xferBtn').disabled = on; }
+  function busy(on, txt) { $('lockBtn').disabled = on; $('lockBtn').textContent = on ? (txt || '驗證中…') : '啟用'; $('xferBtn').disabled = on; $('ordSend').disabled = on; $('ordGo').disabled = on; $('ordGo').textContent = on ? '驗證中…' : '開通'; }
   function fail(msg) { busy(false); $('lockMsg').textContent = msg; }
   function lockNow(msg) { store(LK, null); try { localStorage.setItem('gz2_lockmsg_c12', msg); } catch (e) {} location.reload(); }
   function fmtT(t) { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -1883,7 +1900,7 @@ render();
     try {
       var j = await api('/check', { serial: lic.serial, product: PRODUCT, deviceId: deviceId() });
       if (j.ok) { lic.exp = j.exp; lic.checked = Date.now(); lic.label = j.label; lic.devices = j.devices; lic.max = j.max; lic.xfer = j.xfer; lic.licExp = j.licExp; store(LK, lic); pubLic(lic); }
-      else if (['revoked', 'unbound', 'invalid', 'product', 'expired'].indexOf(j.code) >= 0) lockNow(j.error);
+      else if (['revoked', 'unbound', 'invalid', 'product', 'expired', 'unverified'].indexOf(j.code) >= 0) lockNow(j.error);
     } catch (e) { /* 離線或伺服器忙碌：下次再驗證 */ }
   }
 
@@ -1923,6 +1940,47 @@ render();
     } catch (e) { fail('無法連線授權伺服器，請稍後再試。'); }
   }
 
+
+  // ---------- 訂單編號開通：寄驗證碼 → 驗證 → 取得序號後照原流程啟用 ----------
+  function showMode(m) {
+    $('orderBox').style.display = m === 'order' ? 'block' : 'none';
+    $('snBox').style.display = m === 'sn' ? 'block' : 'none';
+    $('lockSub').textContent = m === 'order' ? '請輸入蝦皮訂單編號和 Email，收到驗證碼即可開通' : '請輸入購買時取得的序號（格式 ' + PRE + '-XXXX-XXXX-XXXX）';
+  }
+  function ordVals() { return { order: $('ordNo').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), email: $('ordEmail').value.trim() }; }
+  async function ordSend() {
+    var v = ordVals();
+    if (!v.order || !v.email) return fail('請填寫訂單編號和 Email。');
+    busy(true); $('ordSend').textContent = '寄送中…'; $('lockMsg').textContent = '';
+    if (!navigator.onLine) { $('ordSend').textContent = '寄驗證碼到 Email'; return fail('目前沒有網路，開通需連網。'); }
+    try {
+      var j = await api('/order/start', { order: v.order, email: v.email, product: PRODUCT });
+      $('ordSend').textContent = '重寄驗證碼';
+      if (!j.ok) return fail(j.error || '寄送失敗');
+      busy(false);
+      $('ordStep2').style.display = 'block';
+      $('ordTo').textContent = '驗證碼已寄到 ' + j.to + '，10 分鐘內有效。\n沒收到請看垃圾郵件匣，或 1 分鐘後重寄。';
+      $('ordCode').focus();
+    } catch (e) { $('ordSend').textContent = '寄驗證碼到 Email'; fail('無法連線授權伺服器，請稍後再試。'); }
+  }
+  async function ordGo() {
+    var v = ordVals(), code = $('ordCode').value.replace(/\D/g, '');
+    if (code.length !== 6) return fail('請輸入 6 位數驗證碼。');
+    busy(true); $('lockMsg').textContent = '';
+    try {
+      var j = await api('/order/verify', { order: v.order, email: v.email, code: code, product: PRODUCT, deviceId: deviceId() });
+      if (!j.ok) return fail(j.error || '開通失敗');
+      $('lockSn').value = j.serial;          // 之後換機、續用都沿用這組序號
+      activate(j.serial);
+    } catch (e) { fail('無法連線授權伺服器，請稍後再試。'); }
+  }
+  $('ordSend').addEventListener('click', ordSend);
+  $('ordGo').addEventListener('click', ordGo);
+  $('ordCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') ordGo(); });
+  $('toSerial').addEventListener('click', function (e) { e.preventDefault(); showMode('sn'); });
+  $('toOrder').addEventListener('click', function (e) { e.preventDefault(); showMode('order'); });
+  showMode('order');
+
   $('lockForm').addEventListener('submit', function (e) { e.preventDefault(); activate($('lockSn').value.trim()); });
   $('xferBtn').addEventListener('click', transfer);
   $('lockSn').addEventListener('input', function (e) { // 自動加入連字號
@@ -1934,20 +1992,20 @@ render();
 
   // iPhone／iPad 在 Safari（非主畫面）開啟：先引導加入主畫面
   if (isIOS && !standalone && !load(LK)) {
-    $('iosGuide').style.display = 'block'; $('lockForm').style.display = 'none';
-    $('iosAnyway').addEventListener('click', function (e) { e.preventDefault(); $('lockForm').style.display = 'block'; this.style.display = 'none'; });
+    $('iosGuide').style.display = 'block'; $('lockForm').style.display = 'none'; $('orderBox').style.display = 'none';
+    $('iosAnyway').addEventListener('click', function (e) { e.preventDefault(); $('lockForm').style.display = 'block'; showMode('order'); this.style.display = 'none'; });
   }
 
   // 已啟用過：未過期直接離線解鎖並背景驗證；過期需連網重新驗證
   var lic = load(LK);
   if (lic && lic.key && lic.licExp && Date.now() > lic.licExp) {   // 授權已到期：離線也鎖定
     var d = new Date(lic.licExp);
-    $('lockSn').value = lic.serial; store(LK, null);
+    $('lockSn').value = lic.serial; store(LK, null); showMode('sn');
     fail('授權已於 ' + d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' 到期，如需續用請聯絡賣家。');
     lic = null;
   }
   if (lic && lic.key) {
-    $('lockSn').value = lic.serial;
+    $('lockSn').value = lic.serial; showMode('sn');
     if (Date.now() < lic.exp) {
       decrypt(lic.key).then(function (db) { start(db, lic); bgCheck(lic); }).catch(function () { store(LK, null); fail('授權資料已失效（可能是版本更新），請重新啟用。'); });
     } else {
