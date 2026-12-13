@@ -53,10 +53,11 @@
     <!-- 自家網站付款：金流帳號申請並經老闆同意後才開啟（PAY_ON） -->
     <div id="payBox" style="display:none">
       <div class="mut">付款完成後會引導您輸入 Email，收驗證碼即可開通。</div>
-      <a class="btn buy" href="#" data-p="c1">購買 第一類科</a>
-      <a class="btn buy" href="#" data-p="c2">購買 第二類科</a>
-      <a class="btn buy" href="#" data-p="c12">購買 第一＋第二類科</a>
+      <a class="btn buy" href="#" data-p="c1">用 LINE Pay 購買 第一類科</a>
+      <a class="btn buy" href="#" data-p="c2">用 LINE Pay 購買 第二類科</a>
+      <a class="btn buy" href="#" data-p="c12">用 LINE Pay 購買 第一＋第二類科</a>
     </div>
+    <div id="payMsg" class="mut" style="color:#b91c1c"></div>
     <div id="payOff" class="mut">請到蝦皮搜尋「DH 工地主任複習」購買，下單後依包裹內的說明卡開通。</div>
   </section>
 
@@ -67,8 +68,22 @@
   </section>
 </main>
 <script>
-  var PAY_ON = false;   // 金流上線後改為 true
-  if (PAY_ON) { document.getElementById('payBox').style.display = 'block'; document.getElementById('payOff').style.display = 'none'; }
+  var PAY_ON = false;   // 金流帳號申請好、老闆同意上線後改為 true（伺服器也要設定 PAY_ON=1）
+  var API = 'https://gz-license.kutdo559.workers.dev';
+  var $ = function (id) { return document.getElementById(id); };
+  if (PAY_ON) { $('payBox').style.display = 'block'; $('payOff').style.display = 'none'; }
+  var st = new URLSearchParams(location.search).get('pay');
+  if (st) $('payMsg').textContent = { cancel: '已取消付款，沒有扣款。', fail: '付款沒有完成，請再試一次。', error: '付款確認失敗，如已扣款請聯絡賣家。' }[st] || '';
+  document.querySelectorAll('#payBox a.buy').forEach(function (a) {
+    a.addEventListener('click', async function (e) {
+      e.preventDefault(); $('payMsg').textContent = '前往 LINE Pay…';
+      try {
+        var r = await fetch(API + '/pay/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product: a.dataset.p }) });
+        var j = await r.json();
+        if (j.ok) location.href = j.url; else $('payMsg').textContent = j.error || '無法建立付款';
+      } catch (err) { $('payMsg').textContent = '無法連線，請稍後再試。'; }
+    });
+  });
 </script>
 </body>
 </html>

@@ -1888,7 +1888,7 @@ render();
     window.addEventListener('online', again);
   }
   function busy(on, txt) { $('lockBtn').disabled = on; $('lockBtn').textContent = on ? (txt || '驗證中…') : '啟用'; $('xferBtn').disabled = on; $('ordSend').disabled = on; $('ordGo').disabled = on; $('ordGo').textContent = on ? '驗證中…' : '開通'; }
-  function fail(msg) { busy(false); $('lockMsg').textContent = msg; }
+  function fail(msg) { busy(false); $('lockMsg').style.color = '#dc2626'; $('lockMsg').textContent = msg; }
   function lockNow(msg) { store(LK, null); try { localStorage.setItem('gz2_lockmsg', msg); } catch (e) {} location.reload(); }
   function fmtT(t) { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
@@ -1980,6 +1980,17 @@ render();
   $('toSerial').addEventListener('click', function (e) { e.preventDefault(); showMode('sn'); });
   $('toOrder').addEventListener('click', function (e) { e.preventDefault(); showMode('order'); });
   showMode('order');
+  // 自家網站 LINE Pay 付款完成導回：帶入訂單編號，請買家輸入 Email 開通
+  try {
+    var qOrd = new URLSearchParams(location.search).get('ord');
+    if (qOrd && !load(LK)) {
+      $('ordNo').value = qOrd.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      $('lockSub').textContent = '付款完成！請輸入 Email，收驗證碼後就能開通';
+      $('lockMsg').style.color = '#0f766e';
+      $('lockMsg').textContent = '您的訂單編號：' + $('ordNo').value + '\n請記下來，之後換手機要用同一個訂單編號和 Email 重新開通。';
+      $('ordEmail').focus();
+    }
+  } catch (e) {}
 
   $('lockForm').addEventListener('submit', function (e) { e.preventDefault(); activate($('lockSn').value.trim()); });
   $('xferBtn').addEventListener('click', transfer);
